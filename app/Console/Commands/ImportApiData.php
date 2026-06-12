@@ -34,9 +34,9 @@ class ImportApiData extends Command
         // Call each import method to fetch and save data
         // from all API endpoints.
 
-        // $this->importStocks();
-        // $this->importIncomes();
-        // $this->importSales();
+        $this->importStocks();
+        $this->importIncomes();
+        $this->importSales();
         $this->importOrders();
 
         // Display a success message in the terminal.
@@ -172,7 +172,9 @@ class ImportApiData extends Command
         $lastPage = 290;
 
 
-
+        // Resume import from page 167.
+        // Pages 1-166 were already imported successfully
+        // before the API returned timeout/rate-limit responses.
         for ($page = 167; $page <= $lastPage; $page++) {
 
             $response = Http::timeout(120)->retry(3, 2000)->get(
