@@ -1,58 +1,86 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Marketplace API Sync
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Laravel application that imports marketplace data from external REST API endpoints and stores it in MySQL.
 
-## About Laravel
+## Features
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- Import Stocks
+- Import Incomes
+- Import Sales
+- Import Orders
+- API key authentication
+- Pagination support
+- Laravel Artisan command importer
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Technologies
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- PHP 8.1
+- Laravel
+- MySQL
+- REST API
 
-## Learning Laravel
+## Endpoints
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- /api/stocks
+- /api/incomes
+- /api/sales
+- /api/orders
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Import Command
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+php artisan app:import-api-data
 
-## Agentic Development
+## Notes
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Large imports may encounter API-side rate limiting (HTTP 429) or timeouts. Retry and throttling logic was added to reduce failures.
 
-```bash
-composer require laravel/boost --dev
+## Marketplace API Sync (Рус)
 
-php artisan boost:install
-```
+Laravel-приложение для получения данных из внешнего REST API и сохранения их в базу данных MySQL.
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+## Проект демонстрирует:
 
-## Contributing
+- Интеграцию с REST API
+- Авторизацию по API-ключу
+- Обработку JSON-ответов
+- Работу с пагинацией
+- Создание миграций базы данных
+- Использование моделей Eloquent
+- Импорт данных через Artisan-команды Laravel
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Импортируемые сущности
 
-## Code of Conduct
+- Склады
+- Доходы
+- Продажи
+- Заказы
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Используемые технологии
 
-## Security Vulnerabilities
+- PHP 8.1
+- Laravel
+- MySQL
+- REST API
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Возможности
 
-## License
+- Получение данных из внешнего API
+- Сохранение данных в MySQL
+- Поддержка пагинации
+- Авторизация через секретный ключ
+- Базовая обработка таймаутов и повторных запросов
+- Автоматизированный импорт через Artisan-команду
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Таблицы базы данных
+
+- stocks
+- incomes
+- sales
+- orders
+
+## Запуск импорта
+
+php artisan app:import-api-data
+Примечание
+
+При больших объёмах данных внешний API может периодически возвращать ошибки таймаута или HTTP 429 (Too Many Requests). Для повышения стабильности были добавлены повторные попытки запросов и задержки между ними.
