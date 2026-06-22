@@ -1,4 +1,6 @@
 <?php
+// Migration = creates the table structure and table columns
+
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;

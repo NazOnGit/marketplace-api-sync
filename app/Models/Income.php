@@ -1,4 +1,8 @@
 <?php
+// Model = works with the data inside the table.
+// The model represents one row inside that table. 
+
+
 
 namespace App\Models;
 
